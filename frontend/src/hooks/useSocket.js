@@ -20,7 +20,8 @@ export function useSocket() {
   useEffect(() => {
     if (!accessToken || !orgId) return undefined;
     disconnectSocket();
-    socket = io({ path: "/socket.io", auth: { token: accessToken, organizationId: orgId }, transports: ["websocket", "polling"] });
+    const options = { path: "/socket.io", auth: { token: accessToken, organizationId: orgId }, transports: ["websocket", "polling"] };
+    socket = import.meta.env.VITE_SOCKET_URL ? io(import.meta.env.VITE_SOCKET_URL, options) : io(options);
 
     const refresh = (...keys) => keys.forEach((key) => qc.invalidateQueries({ queryKey: key }));
     socket.on("email:new", () => refresh(["emails"], ["analytics"]));
