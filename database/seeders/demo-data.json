@@ -1,0 +1,67 @@
+{
+  "user": { "name": "Demo User", "email": "demo@mailpilot.ai", "password": "Demo12345" },
+  "organization": { "name": "MailPilot Demo" },
+  "contacts": [
+    { "name": "Jane Doe", "email": "jane.doe@acmerobotics.com", "company": "Acme Robotics", "title": "VP Sales", "tags": ["prospect", "vip"] },
+    { "name": "Raj Patel", "email": "raj@northwind.io", "company": "Northwind", "title": "CTO", "tags": ["customer"] },
+    { "name": "Maria Garcia", "email": "maria.garcia@globex.com", "company": "Globex", "tags": ["customer", "vip"] },
+    { "name": "Tom Becker", "email": "tom@initech.co", "company": "Initech", "tags": ["prospect"] },
+    { "name": "Lena Fischer", "email": "lena@hooli.dev", "company": "Hooli", "tags": ["partner"] }
+  ],
+  "emails": [
+    { "from": { "name": "Jane Doe", "email": "jane.doe@acmerobotics.com" }, "subject": "Pricing for 50 seats + demo next week", "hoursAgo": 1, "body": "Hi there,\n\nWe're evaluating MailPilot for our sales org. Could you send a quote for 50 seats and book a demo next week? Our budget is around $20k and we'd like to decide by end of month.\n\nThanks,\nJane Doe\nVP Sales, Acme Robotics\n+1 415 555 0199" },
+    { "from": { "name": "Raj Patel", "email": "raj@northwind.io" }, "subject": "URGENT: sync stopped working for our team", "hoursAgo": 2, "body": "Hello,\n\nSince this morning our mailbox sync is down for the whole team and we can't see new emails. This is blocking our support desk. Can you look at it immediately?\n\nRaj" },
+    { "from": { "name": "Maria Garcia", "email": "maria.garcia@globex.com" }, "subject": "Invoice #4821 charged twice", "hoursAgo": 5, "body": "Hi,\n\nI'm disappointed to see that invoice #4821 was charged twice on our card this month. Please refund the duplicate charge and confirm by Friday.\n\nBest,\nMaria" },
+    { "from": { "name": "Lena Fischer", "email": "lena@hooli.dev" }, "subject": "Partnership sync on Thursday?", "hoursAgo": 20, "body": "Hey!\n\nGreat working with you last quarter. Are you available for a 30 minute call on Thursday at 3pm to plan the co-marketing launch? Happy to send a calendar invite.\n\nCheers,\nLena" },
+    { "from": { "name": "Tom Becker", "email": "tom@initech.co" }, "subject": "Question about the Outlook integration", "hoursAgo": 28, "body": "Hi team,\n\nWe're considering a trial. Does the Outlook integration support shared mailboxes, and how long does the initial sync take? Let me know.\n\nThanks,\nTom Becker\nIT Manager, Initech" },
+    { "from": { "name": "SaaS Weekly", "email": "newsletter@saasweekly.com" }, "subject": "This week in SaaS: 10 growth tactics", "hoursAgo": 30, "body": "Welcome to this week's edition of the newsletter. Read about 10 growth tactics, our webinar recap and more.\n\nUnsubscribe from this list at any time." },
+    { "from": { "name": "Prize Center", "email": "winner@prize-center.xyz" }, "subject": "CONGRATULATIONS YOU HAVE WON!!!", "hoursAgo": 40, "body": "You have won the lottery! Claim your prize now, click here! Only a small wire transfer fee is required. Act now!!!" },
+    { "from": { "name": "Priya Shah", "email": "priya.shah@talentbridge.com" }, "subject": "Candidate for the Senior Engineer role", "hoursAgo": 50, "body": "Hello,\n\nI'm sharing the resume of a strong candidate for your Senior Engineer position. Could we schedule an interview slot next week?\n\nRegards,\nPriya" },
+    { "from": { "name": "GitHub", "email": "noreply@github.com" }, "subject": "Your account security alert", "hoursAgo": 70, "body": "A new SSH key was added to your account. If this was you, no action is needed. This is an automated notification, do not reply." },
+    { "from": { "name": "Maria Garcia", "email": "maria.garcia@globex.com" }, "subject": "Thanks for the quick help!", "hoursAgo": 96, "body": "Hi,\n\nThank you so much for the fast support last week, the team really appreciates it. Everything is working perfectly now.\n\nMaria" }
+  ],
+  "sent": [
+    { "to": { "name": "Raj Patel", "email": "raj@northwind.io" }, "subject": "Your Q4 renewal", "hoursAgo": 120, "body": "Hi Raj,\n\nJust a heads-up that your renewal is coming up next month. Let me know if you'd like to review the plan.\n\nBest regards" },
+    { "to": { "name": "Tom Becker", "email": "tom@initech.co" }, "subject": "Welcome to MailPilot", "hoursAgo": 150, "body": "Hi Tom,\n\nThanks for signing up! Here's how to connect your first mailbox.\n\nBest regards" }
+  ],
+  "workflows": [
+    {
+      "name": "Capture sales leads",
+      "description": "Label sales enquiries, add them to the pipeline and draft a reply.",
+      "isActive": true,
+      "trigger": { "type": "email_received", "config": {} },
+      "conditions": [{ "field": "is_lead", "operator": "equals", "value": "true" }],
+      "actions": [
+        { "type": "assign_label", "params": { "label": "Lead" } },
+        { "type": "create_lead", "params": { "stage": "new" } },
+        { "type": "create_draft", "params": { "use_ai": true, "tone": "friendly" } },
+        { "type": "create_followup", "params": { "days": 2, "title": "Follow up with {{sender.name}}" } }
+      ]
+    },
+    {
+      "name": "Escalate urgent support",
+      "description": "Urgent or unhappy support emails get an Escalation label.",
+      "isActive": true,
+      "trigger": { "type": "email_received", "config": {} },
+      "conditions": [
+        { "field": "priority", "operator": "gte", "value": "high" },
+        { "field": "category", "operator": "equals", "value": "support" }
+      ],
+      "actions": [{ "type": "assign_label", "params": { "label": "Escalation" } }]
+    },
+    {
+      "name": "Auto-acknowledge billing questions",
+      "description": "Sends an acknowledgement (after approval) to billing emails.",
+      "isActive": false,
+      "trigger": { "type": "email_received", "config": {} },
+      "conditions": [{ "field": "category", "operator": "equals", "value": "billing" }],
+      "actions": [
+        { "type": "send_email", "params": { "subject": "Re: {{subject}}", "body": "Hi {{sender.first_name}},\n\nThanks for reaching out about your account. Our billing team will reply within one business day.\n\nBest regards" } }
+      ]
+    }
+  ],
+  "templates": [
+    { "name": "Meeting follow-up", "subject": "Great speaking with you, {{first_name}}", "body": "Hi {{first_name}},\n\nThanks for your time today. As discussed, here are the next steps:\n\n1. \n2. \n\nBest regards", "category": "sales" },
+    { "name": "Product update", "subject": "What's new at MailPilot", "body": "Hi {{first_name}},\n\nWe just shipped AI workflow suggestions and faster Outlook sync. Reply to this email if you'd like a walkthrough for {{company}}.\n\nCheers", "category": "marketing" }
+  ]
+}
